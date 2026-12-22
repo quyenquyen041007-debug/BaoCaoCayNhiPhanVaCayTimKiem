@@ -12,20 +12,20 @@ Mỗi thuật toán có **một README riêng**:
 ```
 thuattoan.cpp         # cài đặt 3 cây + chương trình thực nghiệm (main)
 gen_random.cpp        # sinh bộ test (seed cố định → tái lập được)
-test_correctness.cpp  # bộ kiểm tra tự động tính đúng
+test.cpp              # bộ kiểm tra tự động tính đúng
 plot_charts.py        # vẽ đồ thị từ result_*.csv
 bst/ avl/ redblack/   # README của từng thuật toán
 ```
 
 ## Môi trường
-- Hệ điều hành / CPU / RAM: ... (ghi cấu hình máy thật)
+- Hệ điều hành:Windows 11 / CPU AMD Ryzen 7 7735HS với 16 luồng, / RAM: 16 gigabyte
 - Trình biên dịch: g++ ≥ 9 (`g++ --version`), chuẩn C++17
 - Python ≥ 3.9, `pip install pandas numpy matplotlib`
 
 ## Cách chạy lại toàn bộ (≈ 1 phút)
 ```bash
 g++ -O2 -std=c++17 gen_random.cpp -o gen_random && ./gen_random        # 1) sinh 48 tệp test
-g++ -O2 -std=c++17 test_correctness.cpp -o test_correctness && ./test_correctness   # 2) kiểm tra đúng
+g++ -O2 -std=c++17 test.cpp -o test && ./test                           # 2) kiểm tra đúng
 g++ -O2 -std=c++17 thuattoan.cpp -o thuattoan && ./thuattoan           # 3) thực nghiệm -> result_random.csv, result_sorted.csv
 python plot_charts.py                                                  # 4) vẽ 8 đồ thị vào charts/
 ```
