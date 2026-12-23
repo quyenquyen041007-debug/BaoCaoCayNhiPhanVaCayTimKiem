@@ -10,6 +10,7 @@ BST thêm ràng buộc: với mọi nút, **|h(trái) − h(phải)| ≤ 1**. Sa
 | Xoay | `rotateRight`, `rotateLeft` |
 | Cân bằng một nút (dùng chung chèn & xóa) | `rebalance` |
 | Chèn / Xóa / Tìm | `insert`, `remove`, `searchAVL` |
+| Duyệt | dùng chung `NLR`, `LNR`, `LRN`, `levelOrder` của BST (cùng kiểu `Node`); `inorder` in kèm bf |
 
 ## 3. Mã giả
 ```
@@ -35,7 +36,7 @@ REMOVE(n, x): xóa như BST (nút 2 con: thay bằng nút kế tiếp); return R
 - **Xoay giữ nguyên thứ tự trung thứ tự** (chỉ đổi cây con, các khóa vẫn đúng vị trí tương đối) nên cây vẫn là BST.
 - **Sau rebalance, |bf| ≤ 1**: tại nút bị lệch (|bf| = 2) chỉ xảy ra 4 trường hợp LL/LR/RR/RL; mỗi trường hợp xoay đơn/kép đưa chiều cao cây con về mức cân bằng. Vì `rebalance` được gọi trên đường quay lui từ lá về gốc nên mọi nút bị ảnh hưởng đều được sửa.
 - **Chiều cao**: gọi N(h) là số nút tối thiểu của cây AVL cao h: N(h) = N(h−1) + N(h−2) + 1 (kiểu Fibonacci) ⇒ N(h) ≥ φ^h − 1 ⇒ **h < 1,4405·log₂(n+2) − 0,328**.
-- Kiểm chứng tự động: `test_correctness.cpp` kiểm tra |bf| ≤ 1 và trường `height` đúng sau từng chuỗi chèn/xóa, và h ≤ 1,44·log₂(n+2) với dữ liệu sorted.
+- Kiểm chứng tự động: `test.cpp` kiểm tra |bf| ≤ 1 và trường `height` đúng sau từng chuỗi chèn/xóa, và h ≤ 1,44·log₂(n+2) với dữ liệu sorted.
 
 ## 6. Độ phức tạp
 | Thao tác | Trường hợp xấu nhất & trung bình |
@@ -47,7 +48,7 @@ REMOVE(n, x): xóa như BST (nút 2 con: thay bằng nút kế tiếp); return R
 | Bộ nhớ | Θ(n) |
 
 ## 7. Thực nghiệm
-`charts/random_avl.png`, `charts/sorted_avl.png`. Chiều cao ≈ 1,0–1,2·log₂N cả hai kịch bản (sorted N = 10⁶ cho h = 20). Với N ≥ 5·10⁵ thời gian tăng nhanh hơn c·N log N một chút do **cache miss** (truy cập con trỏ rải rác trong bộ nhớ) – điền nhận xét theo số liệu máy của bạn.
+`charts/random_avl.png`, `charts/sorted_avl.png`. Chiều cao ≈ 1,0–1,2·log₂N cả hai kịch bản (sorted N = 10⁶ cho h = 20). Với dữ liệu ngẫu nhiên và N ≥ 5·10⁵, thời gian tăng nhanh hơn c·N log N; nguyên nhân có thể là **cache miss** (truy cập con trỏ rải rác trong bộ nhớ), nhóm chưa đo riêng.
 
 ## 8. Kết luận
-AVL cân bằng chặt nên cây thấp nhất → **tìm kiếm nhanh nhất**; phù hợp khi đọc nhiều, ghi ít. Đổi lại chèn/xóa tốn xoay nhiều hơn Red-Black.
+AVL cân bằng chặt hơn Red-Black nên có cận chiều cao thấp hơn → về lý thuyết **thuận lợi cho tìm kiếm** (nhóm chưa đo thời gian tìm kiếm); phù hợp khi đọc nhiều, ghi ít. Đổi lại chèn/xóa tốn xoay nhiều hơn Red-Black.

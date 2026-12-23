@@ -113,15 +113,14 @@ void addNode(Node*& root, const int x) {
 
 Node* searchNode(Node* root, const int x)
 {
-    _global_compare_count++;
-    if (root == nullptr || root->key == x)
-        return root;
-
-    _global_compare_count++;
-    if (root->key > x)
-        return searchNode(root->left, x);
-    else
-        return searchNode(root->right, x);
+    Node* q = root;
+    while (q != nullptr) {
+        _global_compare_count++;
+        if (q->key == x) return q;
+        _global_compare_count++;
+        q = (x < q->key) ? q->left : q->right;
+    }
+    return nullptr;
 }
 
 
@@ -507,9 +506,32 @@ private:
         delete n;
     }
 
+    // tinh chieu cao bang vong lap va stack
     int calcHeight(RBNode* n) {
-        if (n == NIL) return 0;
-        return 1 + max(calcHeight(n->left), calcHeight(n->right));
+        int h = 0;
+        stack<pair<RBNode*, int>> s;
+        if (n != NIL) s.push({n, 1});
+        while (!s.empty()) {
+            auto [c, d] = s.top(); s.pop();
+            h = max(h, d);
+            if (c->left != NIL)  s.push({c->left, d + 1});
+            if (c->right != NIL) s.push({c->right, d + 1});
+        }
+        return h;
+    }
+
+    void preorderHelper(RBNode* n) {
+        if (n == NIL) return;
+        cout << n->key << " ";
+        preorderHelper(n->left);
+        preorderHelper(n->right);
+    }
+
+    void postorderHelper(RBNode* n) {
+        if (n == NIL) return;
+        postorderHelper(n->left);
+        postorderHelper(n->right);
+        cout << n->key << " ";
     }
 
 public:
@@ -599,28 +621,37 @@ public:
         inorderHelper(root);
     }
 
+    void preorder() { preorderHelper(root); }
+    void postorder() { postorderHelper(root); }
+    void levelOrder() {
+        if (root == NIL) return;
+        queue<RBNode*> q;
+        q.push(root);
+        while (!q.empty()) {
+            RBNode* c = q.front(); q.pop();
+            cout << c->key << " ";
+            if (c->left != NIL)  q.push(c->left);
+            if (c->right != NIL) q.push(c->right);
+        }
+    }
+
     int getHeight() { return calcHeight(root); }
 };
 //
-int calcBSTHeight(Node* root) {
-    if (root == nullptr) return 0;
-    return 1 + max(calcBSTHeight(root->left), calcBSTHeight(root->right));
-}
-// Chieu cao dem theo muc (khong de quy) - an toan voi cay suy bien N lon
+// Chieu cao BST bang vong lap va stack - khong tran stack voi cay suy bien
 int calcHeightIterative(Node* root) {
-    if (!root) return 0;
-    queue<Node*> q; q.push(root);
     int h = 0;
-    while (!q.empty()) {
-        int sz = q.size(); h++;
-        while (sz--) {
-            Node* c = q.front(); q.pop();
-            if (c->left) q.push(c->left);
-            if (c->right) q.push(c->right);
-        }
+    stack<pair<Node*, int>> s;
+    if (root) s.push({root, 1});
+    while (!s.empty()) {
+        auto [c, d] = s.top(); s.pop();
+        h = max(h, d);
+        if (c->left)  s.push({c->left, d + 1});
+        if (c->right) s.push({c->right, d + 1});
     }
     return h;
 }
+
 //xuất kết quả đo
 void outputResult(const string& fileName, const vector<string>& logs) {
     ofstream file(fileName);
@@ -685,6 +716,9 @@ int main() {
         RedBlackTree sampleRB;
         for (int k : sampleKeys) sampleRB.insert(k);
         cout << "=== 3. KIEM THU RED-BLACK TREE ===\n";
+        cout << "Pre-order:   "; sampleRB.preorder(); cout << "\n";
+        cout << "Post-order:  "; sampleRB.postorder(); cout << "\n";
+        cout << "Level-order: "; sampleRB.levelOrder(); cout << "\n";
         cout << "In-order (kem mau): "; sampleRB.inorder(); cout << "\n";
         cout << "Search(60): " << (sampleRB.search(60) ? "Tim thay" : "Khong thay")
              << " | Search(99): " << (sampleRB.search(99) ? "Tim thay" : "Khong thay") << "\n";
@@ -761,7 +795,7 @@ int main() {
                 for (int val : randData) addNode(rootBST, val);
             });
             sumCompBST += _global_compare_count;
-            sumHeightBST += calcBSTHeight(rootBST);
+            sumHeightBST += calcHeightIterative(rootBST);
             destroy(rootBST);
 
             // AVL

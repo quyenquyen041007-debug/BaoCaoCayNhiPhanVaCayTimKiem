@@ -18,7 +18,7 @@ bst/ avl/ redblack/   # README của từng thuật toán
 ```
 
 ## Môi trường
-- Hệ điều hành:Windows 11 / CPU AMD Ryzen 7 7735HS với 16 luồng, / RAM: 16 gigabyte
+- Hệ điều hành:Windows 11 / CPU AMD Ryzen 7 7735HS với 16 luồng, / RAM: 16 gigabyte,/ Chip: 3050
 - Trình biên dịch: g++ ≥ 9 (`g++ --version`), chuẩn C++17
 - Python ≥ 3.9, `pip install pandas numpy matplotlib`
 
