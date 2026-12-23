@@ -20,15 +20,13 @@ struct Node{
     Node *right;
     // thuộc tính của AVL
     int height;
-    //thuộc tính của RB
-     Color color;
+    
 
      Node (int val){
         key=val;
         left=nullptr;
         right=nullptr;
         height=1;
-        color=RED;
      }
 };
 
@@ -37,27 +35,6 @@ struct Node{
 int getTreeHeight(Node *root) {
     if (root == nullptr) return 0;
     return root->height; // Dùng thuộc tính height của nút AVL để tránh O(N) gây tràn bộ đệm
-}
-
-//sinh mang ngẫu nhiên (không trùng)
-vector <int> randomData(int n){
-    vector<int>data(n);
-    for (int i = 0; i <n; i++){
-       data[i]=i+1;
-    }
-        random_device rd;
-        mt19937 g(rd());
-        shuffle(data.begin(), data.end(), g);
-    return data;
-}
-
-//sinh mảng đã sắp xếp (xấu nhất của BST)
-vector<int> sortData(int n){
-    vector<int> data (n);
-    for (int i = 0; i < n; i++){
-        data[i]=i+1;
-    }
-    return data;
 }
 
 //do thgian
@@ -499,13 +476,20 @@ private:
         inorderHelper(n->right);
     }
 
-    void destroy(RBNode* n) {
+void destroy(RBNode* n) {
         if (n == NIL || n == nullptr) return;
-        destroy(n->left);
-        destroy(n->right);
-        delete n;
+        stack<RBNode*> s;
+        s.push(n);
+        while (!s.empty()) {
+            RBNode* curr = s.top();
+            s.pop();
+            if (curr->left != NIL && curr->left != nullptr)
+                s.push(curr->left);
+            if (curr->right != NIL && curr->right != nullptr)
+                s.push(curr->right);
+            delete curr;
+        }
     }
-
     // tinh chieu cao bang vong lap va stack
     int calcHeight(RBNode* n) {
         int h = 0;
