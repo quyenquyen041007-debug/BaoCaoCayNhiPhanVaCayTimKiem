@@ -106,4 +106,4 @@ def plot_scenario(csv_file, scenario, title):
 
 plot_scenario("result_random.csv", "random", "dữ liệu ngẫu nhiên")
 plot_scenario("result_sorted.csv", "sorted", "dữ liệu đã sắp xếp")
-print(f"Da ve xong 8 bieu do trong thu muc {OUT_DIR}/")
+print(f"Da ve xong 10 bieu do trong thu muc {OUT_DIR}/")

@@ -1,5 +1,5 @@
 // Bo kiem tra tu dong tinh dung cua BST, AVL, Red-Black (so voi std::set).
-// Bien dich:  g++ -O2 -std=c++17 test_correctness.cpp -o test
+// Bien dich:  g++ -O2 -std=c++17 test.cpp -o test
 // Chay:       ./test     (thoat 0 neu tat ca PASS)
 #include <iostream>
 #include <set>
