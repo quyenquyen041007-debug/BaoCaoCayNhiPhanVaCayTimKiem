@@ -89,7 +89,7 @@ def plot_scenario(csv_file, scenario, title):
         plt.close(fig)
 
     # ---- 2) DO THI SO SANH TAT CA GIAI THUAT ----
-    for metric in ["Time_ms"]:   # chi 1 do thi so sanh chung (thoi gian) cho moi kich ban
+    for metric in ["Time_ms","Height"]:   # chi 1 do thi so sanh chung (thoi gian) cho moi kich ban
         fig, ax = plt.subplots(figsize=(8, 5.2))
         for key, name, mk, color in ALGOS:
             n, y = series(df, key, metric)
